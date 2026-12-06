@@ -12,7 +12,7 @@ LampoFind è un progetto self-hosted per cercare e aprire rapidamente file di re
 
 Ogni indicizzatore legge le cartelle montate in sola lettura e invia metadati e anteprime al server centrale. Il client ricerca attraverso l'API e usa la condivisione SMB per aprire gli originali con le credenziali della postazione.
 
-Il repository contiene lo scheletro iniziale. L'indicizzazione, l'API e il client sono ancora da implementare.
+Il repository contiene lo scheletro iniziale. Il server Django parte già con SQLite, pannello admin e endpoint di salute (avvio in [server/README.md](server/README.md)). L'indicizzazione, l'API di catalogo e il client sono ancora da implementare.
 
 ## Licenza
 
