@@ -17,8 +17,10 @@ class HealthTests(TestCase):
         with mock.patch.object(
             connection, "cursor", side_effect=OperationalError("boom /secret/path")
         ):
-            response = self.client.get("/health/")
+            with self.assertLogs("health.views", level="ERROR") as logs:
+                response = self.client.get("/health/")
         self.assertEqual(response.status_code, 503)
+        self.assertIn("boom /secret/path", logs.output[0])
         self.assertEqual(response.json(), {"status": "error"})
         self.assertNotIn("secret", response.content.decode())
 
